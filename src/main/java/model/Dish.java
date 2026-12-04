@@ -10,7 +10,7 @@ public class Dish {
         this.name = name;
         this.price = price;
     }
-    //
+
     public int getId() {
         return id;
     }
