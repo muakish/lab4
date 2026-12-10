@@ -1,43 +1,56 @@
 pipeline {
     agent any
 
-        parameters {
-        string(
-            name: 'MIN_ORDER_AMOUNT',
-            defaultValue: '500',
-            description: 'Минимальная сумма заказа'
+    parameters {
+        choice(
+            name: 'APP_ENV',
+            choices: ['dev', 'test'],
+            description: 'Окружение приложения'
         )
     }
 
     stages {
         stage('Build') {
             steps {
-                bat '"D:\\IntelliJ IDEA 2026.2.3\\plugins\\maven-plugin\\lib\\maven3\\bin\\mvn.cmd" compile'
-            }
-        }
-
-        stage('Test') {
-            steps {
-                bat '"D:\\IntelliJ IDEA 2026.2.3\\plugins\\maven-plugin\\lib\\maven3\\bin\\mvn.cmd" test'
-            }
-        }
-
-        stage('Package') {
-            steps {
-                bat '"D:\\IntelliJ IDEA 2026.2.3\\plugins\\maven-plugin\\lib\\maven3\\bin\\mvn.cmd" package -DskipTests'
-            }
-        }
-
-         stage('Show Parameter') {
-            steps {
-                echo "Минимальная сумма заказа: ${params.MIN_ORDER_AMOUNT}"
+                bat 'mvn compile'
             }
         }
 
         stage('Static Analysis') {
             steps {
-                bat '"D:\\IntelliJ IDEA 2026.2.3\\plugins\\maven-plugin\\lib\\maven3\\bin\\mvn.cmd" checkstyle:check'
+                bat 'mvn checkstyle:check'
             }
+        }
+
+        stage('Test') {
+            steps {
+                bat 'mvn test'
+            }
+        }
+
+        stage('Package') {
+            steps {
+                bat 'mvn package -DskipTests'
+            }
+        }
+
+        stage('Configuration Check') {
+            steps {
+                bat "mvn exec:java -Dexec.mainClass=Main -Dexec.args=\\"--check-config config/${params.APP_ENV}.properties\\""
+            }
+        }
+
+        stage('Admin Promo Test') {
+            steps {
+                withCredentials([
+                    string(
+                        credentialsId: 'admin-promo-secret',
+                        variable: 'ADMIN_PROMO_SECRET'
+                    )
+                ]) {
+                    bat "mvn exec:java -Dexec.mainClass=Main -Dexec.args=\\"--promo-check config/${params.APP_ENV}.properties\\""
+                }
+            }
+        }
     }
-}
 }
