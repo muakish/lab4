@@ -2,6 +2,10 @@
 pipeline {
     agent any
 
+    environment {
+        MVN = 'D:\\IntelliJ IDEA 2026.2.3\\plugins\\maven-plugin\\lib\\maven3\\bin\\mvn.cmd'
+    }
+
     parameters {
         choice(
             name: 'APP_ENV',
@@ -13,32 +17,32 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                bat '"D:\\IntelliJ IDEA 2026.2.3\\plugins\\maven-plugin\\lib\\maven3\\bin\\mvn.cmd" compile'
+                bat '"%MVN%" compile'
             }
         }
 
         stage('Static Analysis') {
             steps {
-                bat 'mvn checkstyle:check'
+                bat '"%MVN%" checkstyle:check'
             }
         }
 
         stage('Test') {
             steps {
-                bat 'mvn test'
+                bat '"%MVN%" test'
             }
         }
 
         stage('Package') {
             steps {
-                bat 'mvn package -DskipTests'
+                bat '"%MVN%" package -DskipTests'
             }
         }
 
         stage('Configuration Check') {
             steps {
                 bat """
-                    mvn exec:java -Dexec.mainClass=Main "-Dexec.args=--check-config config/${params.APP_ENV}.properties"
+                    "%MVN%" exec:java -Dexec.mainClass=Main "-Dexec.args=--check-config config/${params.APP_ENV}.properties"
                 """
             }
         }
@@ -52,7 +56,7 @@ pipeline {
                     )
                 ]) {
                     bat """
-                        mvn exec:java -Dexec.mainClass=Main "-Dexec.args=--promo-check config/${params.APP_ENV}.properties"
+                        "%MVN%" exec:java -Dexec.mainClass=Main "-Dexec.args=--promo-check config/${params.APP_ENV}.properties"
                     """
                 }
             }
