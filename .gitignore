@@ -38,3 +38,7 @@ build/
 
 ### Mac OS ###
 .DS_Store\n# Local secrets (never commit)\n.env\n*.secret.properties\n
+# Build and runtime output
+target/
+*.log
+*.pid
