@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -36,7 +37,9 @@ pipeline {
 
         stage('Configuration Check') {
             steps {
-                bat "mvn exec:java -Dexec.mainClass=Main -Dexec.args=\\"--check-config config/${params.APP_ENV}.properties\\""
+                bat """
+                    mvn exec:java -Dexec.mainClass=Main "-Dexec.args=--check-config config/${params.APP_ENV}.properties"
+                """
             }
         }
 
@@ -48,7 +51,9 @@ pipeline {
                         variable: 'ADMIN_PROMO_SECRET'
                     )
                 ]) {
-                    bat "mvn exec:java -Dexec.mainClass=Main -Dexec.args=\\"--promo-check config/${params.APP_ENV}.properties\\""
+                    bat """
+                        mvn exec:java -Dexec.mainClass=Main "-Dexec.args=--promo-check config/${params.APP_ENV}.properties"
+                    """
                 }
             }
         }
