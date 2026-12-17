@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        MVN = 'mvn'
+        MVN = 'D:\IntelliJ IDEA 2026.2.3\plugins\maven-plugin\lib\maven3\bin\mvn.cmd'
         DEPLOY_DIR = 'D:\\7 sem\\OS\\jaaa\\untitled'
     }
 
