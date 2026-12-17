@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         MVN = 'mvn'
-        DEPLOY_DIR = 'C:\\JenkinsDeploy\\FoodDelivery'
+        DEPLOY_DIR = 'D:\\7 sem\\OS\\jaaa\\untitled'
     }
 
     parameters {
