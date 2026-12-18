@@ -28,7 +28,20 @@ pipeline {
             steps { bat '"%MVN%" -B test' }
         }
 
-
+stage('Admin Promo Test') {
+    steps {
+        withCredentials([
+            string(
+                credentialsId: 'admin-promo-secret',
+                variable: 'ADMIN_PROMO_SECRET'
+            )
+        ]) {
+            bat """
+                "%MVN%" -B exec:java -Dexec.mainClass=Main "-Dexec.args=--promo-check config/${params.APP_ENV}.properties"
+            """
+        }
+    }
+}
         stage('Package') {
             steps {
                 bat '"%MVN%" -B package -DskipTests'
