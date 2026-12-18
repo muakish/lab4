@@ -28,6 +28,13 @@ pipeline {
             steps { bat '"%MVN%" -B test' }
         }
 
+
+        stage('Admin Promo Test') {
+            steps {
+                bat '"%MVN%" -B exec:java -Dexec.mainClass=Main "-Dexec.args=--promo-check config/${params.APP_ENV}.properties"'
+            }
+        }
+
         stage('Package') {
             steps {
                 bat '"%MVN%" -B package -DskipTests'
