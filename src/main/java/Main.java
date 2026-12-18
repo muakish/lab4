@@ -11,6 +11,7 @@ import java.nio.file.Path;
 
 public class Main {
     public static void main(String[] args) {
+        System.out.println("Application version 1");
         try {
             if (args.length > 0 && "--promo-check".equals(args[0])) {
                 Path configPath = args.length > 1
